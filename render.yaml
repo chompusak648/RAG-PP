@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: rag-chatbot-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: CORS_ORIGINS
+        sync: false
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: EMBED_MODEL
+        value: gemini-embedding-001
+      - key: CHAT_MODEL
+        value: gemini-2.5-flash
+      - key: EMBED_DIM
+        value: "768"
+      - key: TOP_K
+        value: "5"
