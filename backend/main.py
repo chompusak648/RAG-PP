@@ -24,7 +24,7 @@ from sse_starlette.sse import EventSourceResponse
 from google import genai
 from google.genai import types
 
-from backend.config import settings
+from backend.config import require_gemini_api_key, settings
 from backend.rag.ingest import ingest_document
 from backend.rag.retriever_pgvector import retrieve_top_k
 from backend.rag.prompts import RAG_SYSTEM, RAG_USER
@@ -266,7 +266,7 @@ async def chat_stream(req: ChatRequest):
 
         prompt = RAG_USER.format(question=state.original_question, context=context)
 
-        client = genai.Client(api_key=settings.gemini_api_key)
+        client = genai.Client(api_key=require_gemini_api_key())
         config = types.GenerateContentConfig(
             system_instruction=RAG_SYSTEM,
             temperature=0.2,

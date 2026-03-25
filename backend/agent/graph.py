@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 from sqlalchemy.engine import Engine
 
-from backend.config import settings
+from backend.config import require_gemini_api_key, settings
 from backend.rag.retriever_pgvector import retrieve_top_k
 from backend.rag.prompts import (
     RAG_SYSTEM,
@@ -45,8 +45,7 @@ class AgentState:
 
 
 def _get_client() -> genai.Client:
-    # API Key ของคุณฝังไว้ที่นี่เรียบร้อยแล้วครับ!
-    return genai.Client(api_key="AIzaSyALGXIAb72mY6mYo1qHUO0NOeXT-Kj3P2s")
+    return genai.Client(api_key=require_gemini_api_key())
 
 
 # ─── Node: Route Intent ─────────────────────────────────────────────

@@ -2,7 +2,7 @@ import json
 from google import genai
 from google.genai import types
 
-from backend.config import settings
+from backend.config import require_gemini_api_key, settings
 # 1. นำเข้าเฉพาะเครื่องมือ SQL และ วาดกราฟ (เอา web_search ออกแล้ว!)
 from backend.sql.sql_tool import run_readonly_sql, generate_sql_chart
 from backend.sql.schema_reader import format_schema_as_doc, get_allowed_tables
@@ -65,8 +65,7 @@ def _build_schema_summary(schema_text: str) -> str:
 
 
 def sql_rag_answer(engine, question: str) -> dict:
-    # 🌟 ฝัง API KEY ใหม่ของคุณไว้ตรงนี้เรียบร้อยแล้วครับ!
-    client = genai.Client(api_key="AIzaSyALGXIAb72mY6mYo1qHUO0NOeXT-Kj3P2s")
+    client = genai.Client(api_key=require_gemini_api_key())
     tool_trace = []
 
     try:

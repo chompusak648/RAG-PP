@@ -70,3 +70,12 @@ class Settings:
 
 
 settings = Settings()
+
+
+def require_gemini_api_key() -> str:
+    api_key = settings.gemini_api_key.strip()
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY is not configured. Set it in the Render environment variables."
+        )
+    return api_key

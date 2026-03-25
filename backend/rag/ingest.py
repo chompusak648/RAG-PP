@@ -4,11 +4,11 @@ from google.genai.types import EmbedContentConfig
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from backend.config import settings
+from backend.config import require_gemini_api_key, settings
 
 
 def get_genai_client() -> genai.Client:
-    return genai.Client(api_key=settings.gemini_api_key)
+    return genai.Client(api_key=require_gemini_api_key())
 
 
 EMBED_BATCH_SIZE = 100  # Gemini API limit: at most 100 requests per batch
